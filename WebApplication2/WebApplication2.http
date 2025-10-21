@@ -1,0 +1,81 @@
+@WebApplication2_HostAddress = http://localhost:5068
+
+###
+// PRUEBAS PARA EL ENDPOINT POST /api/discount/check
+
+// Prueba Regla 1: Primera Compra (Debe aplicar 25%)
+POST {{WebApplication2_HostAddress}}/api/discount/check
+Content-Type: application/json
+
+{
+  "originalPrice": 150,
+  "membershipStatus": "premium",
+  "shoeBrand": "Nike",
+  "shoeSeason": "past",
+  "isFirstPurchase": true
+}
+
+###
+// Prueba Regla 2: Zapato de Temporada Pasada (Debe aplicar 20%)
+POST {{WebApplication2_HostAddress}}/api/discount/check
+Content-Type: application/json
+
+{
+  "originalPrice": 100,
+  "membershipStatus": "premium",
+  "shoeBrand": "Vans",
+  "shoeSeason": "past",
+  "isFirstPurchase": false
+}
+
+###
+// Prueba Regla 3: Miembro Premium (Debe aplicar 15%)
+POST {{WebApplication2_HostAddress}}/api/discount/check
+Content-Type: application/json
+
+{
+  "originalPrice": 100,
+  "membershipStatus": "premium",
+  "shoeBrand": "Reebok",
+  "shoeSeason": "current",
+  "isFirstPurchase": false
+}
+
+###
+// Prueba Regla 4: Marca Nike o Adidas (Debe aplicar 10%)
+POST {{WebApplication2_HostAddress}}/api/discount/check
+Content-Type: application/json
+
+{
+  "originalPrice": 100,
+  "membershipStatus": "regular",
+  "shoeBrand": "Adidas",
+  "shoeSeason": "current",
+  "isFirstPurchase": false
+}
+
+###
+// Prueba Caso 5: Sin Descuento (Debe aplicar 0%)
+POST {{WebApplication2_HostAddress}}/api/discount/check
+Content-Type: application/json
+
+{
+  "originalPrice": 100,
+  "membershipStatus": "regular",
+  "shoeBrand": "Puma",
+  "shoeSeason": "current",
+  "isFirstPurchase": false
+}
+
+###
+// PRUEBAS PARA LOS ENDPOINTS GET
+// Prueba GET para estados de membresía 
+GET {{WebApplication2_HostAddress}}/api/membership/status
+
+###
+// Prueba GET para marcas de zapatos 
+GET {{WebApplication2_HostAddress}}/api/shoe/brands
+
+###
+// Prueba GET para temporadas de zapatos 
+GET {{WebApplication2_HostAddress}}/api/shoe/seasons
